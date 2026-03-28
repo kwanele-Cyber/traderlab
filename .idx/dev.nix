@@ -4,7 +4,10 @@
   # Which nixpkgs channel to use.
   channel = "stable-24.11"; # or "unstable"
   # Use https://search.nixos.org/packages to find packages
-  packages = [ pkgs.dotnet-sdk_9 pkgs.nodejs_22 ];
+  packages = [ 
+    pkgs.dotnet-sdk_9 
+    pkgs.nodejs_22 
+  ];
   # Sets environment variables in the workspace
   env = { };
   idx = {
@@ -15,7 +18,7 @@
       enable = true;
       previews = {
         web = {
-          command = [ "dotnet" "watch" "--urls=http://localhost:$PORT" ];
+          command = [ "echo" "'cd cli'" "&&" "dotnet" "watch" "--urls=http://localhost:$PORT" ];
           manager = "web";
         };
       };
